@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17607e" />
+    <title>Categorie — APEX_CP_W Today</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="expira.css" />
+  </head>
+  <body data-page="category">
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>APEX_CP_W Today</h1>
+      </header>
+
+      <main class="dashboard expira-dashboard" id="category-dashboard">
+        <div class="category-page-error" id="category-page-error" role="alert" hidden>
+          Categoria solicitată nu este validă.
+        </div>
+        <aside class="left-panel expira-left-panel" aria-label="Înregistrări categorie">
+          <div class="scroll-content expira-scroll">
+            <details class="expira-dropdown" id="category-details" open>
+              <summary><span id="category-heading"></span><span id="category-count"></span></summary>
+              <div class="dropdown-content" id="category-records"></div>
+            </details>
+          </div>
+        </aside>
+
+        <div class="panel-gutter" aria-hidden="true"></div>
+
+        <section class="map-panel" id="category-map-panel" aria-label="Categoria reprezentată prin cercuri">
+          <div class="network-viewport">
+            <div class="network-content" id="network-content">
+              <svg class="network-lines" viewBox="0 0 1000 900" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <marker id="network-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M0 0 10 5 0 10Z" fill="#17607e" />
+                  </marker>
+                </defs>
+                <g id="network-links"></g>
+              </svg>
+              <div class="network-nodes" id="network-nodes"></div>
+            </div>
+          </div>
+          <div class="map-caption" id="category-map-caption"><span class="caption-dot"></span></div>
+        </section>
+      </main>
+
+      <footer class="app-footer expira-footer">
+        <a href="./index.html" id="category-home-link">HOME</a>
+      </footer>
+    </div>
+    <script src="apex-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
