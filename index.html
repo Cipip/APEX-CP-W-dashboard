@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17607e" />
+    <title>APEX_CP_W Today</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>APEX_CP_W Today</h1>
+      </header>
+
+      <main class="dashboard">
+        <aside class="left-panel" aria-label="Liste și termene">
+          <div class="scroll-content">
+            <section class="category-card expiry-card" aria-labelledby="expiry-heading">
+              <div class="expiry-table" role="table" aria-label="Expirări din registrul Excel">
+                <div class="table-header" role="row">
+                  <span role="columnheader">Zile rămase</span>
+                  <span role="columnheader">Nume</span>
+                  <button id="sort-expiry" class="sort-button" type="button" aria-label="Sortează după data expirării" aria-pressed="false">
+                    Expiră <span aria-hidden="true">↕</span>
+                  </button>
+                </div>
+                <div id="expiry-rows" role="rowgroup"></div>
+              </div>
+              <h2 class="category-label" id="expiry-heading">Expiră</h2>
+            </section>
+
+            <section class="category-card empty-category" aria-labelledby="daily-heading">
+              <div class="empty-content"><span class="empty-symbol" aria-hidden="true">◷</span><p>Nu există înregistrări în această categorie.</p></div>
+              <h2 class="category-label" id="daily-heading">Zilnic</h2>
+            </section>
+
+            <section class="category-card empty-category" aria-labelledby="projects-heading">
+              <div class="empty-content"><span class="empty-symbol" aria-hidden="true">◇</span><p>Nu există înregistrări în această categorie.</p></div>
+              <h2 class="category-label" id="projects-heading">Proiecte</h2>
+            </section>
+
+            <section class="category-card empty-category" aria-labelledby="home-heading">
+              <div class="empty-content"><span class="empty-symbol" aria-hidden="true">⌂</span><p>Nu există înregistrări în această categorie.</p></div>
+              <h2 class="category-label" id="home-heading">Casa Popa</h2>
+            </section>
+
+            <section class="category-card empty-category" aria-labelledby="family-heading">
+              <div class="empty-content"><span class="empty-symbol" aria-hidden="true">♡</span><p>Nu există înregistrări în această categorie.</p></div>
+              <h2 class="category-label" id="family-heading">Familie</h2>
+            </section>
+          </div>
+        </aside>
+
+        <div class="panel-gutter" aria-hidden="true"></div>
+
+        <section class="map-panel" aria-label="Hartă ilustrativă">
+          <div class="map-world" id="map-world">
+            <svg class="map-art" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hartă schematică cu străzi, parc și râu">
+              <rect width="1000" height="800" fill="#f3aa83" />
+              <path d="M-50 150 136 80l92 54 68-40 122 67-35 133-150 27-85 112-174-34Z" fill="#efc7a6" />
+              <path d="m625 52 193-36 138 88-27 163-123 33-94-91-133-13Z" fill="#f0c49f" />
+              <path d="m73 600 106-114 157 7 82 110-57 157-168 36-121-77Z" fill="#edc8a9" />
+              <path d="m689 534 132-60 157 61 48 137-128 100-166-29-85-96Z" fill="#efc8a7" />
+              <path d="M-50 426c171-62 257-20 354 2s174 63 306 4 238-81 446-36" fill="none" stroke="#d8e6d9" stroke-width="52" />
+              <path d="M-50 426c171-62 257-20 354 2s174 63 306 4 238-81 446-36" fill="none" stroke="#b9d5df" stroke-width="38" />
+              <path d="M256-50c-4 137 47 217 98 294s65 147 40 242 15 184 92 324" fill="none" stroke="#fff4e8" stroke-width="39" />
+              <path d="M256-50c-4 137 47 217 98 294s65 147 40 242 15 184 92 324" fill="none" stroke="#d79972" stroke-width="3" stroke-dasharray="10 13" />
+              <g fill="#f9eddf" stroke="#e4b997" stroke-width="3">
+                <path d="m412 77 163-39 49 71-52 90-133-6-53-57Z" />
+                <path d="m706 167 119-36 73 66-26 99-125 24-71-71Z" />
+                <path d="m84 206 130-40 52 74-43 92-124 16-52-71Z" />
+                <path d="m479 281 124-48 59 63-31 93-115 30-65-63Z" />
+                <path d="m739 379 133-43 84 78-35 98-132 13-65-72Z" />
+                <path d="m116 384 113-20 71 65-42 97-127-10-47-72Z" />
+                <path d="m391 621 128-34 61 67-39 102-135 8-54-72Z" />
+                <path d="m617 688 114-41 78 66-22 94-111 17-70-65Z" />
+              </g>
+              <path d="M665 693c-52-96-18-176 61-241s110-107 155-207" fill="none" stroke="#967ba1" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16" />
+              <g class="map-labels" fill="#98735f" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="2">
+                <text x="68" y="126">ZONA DE VEST</text>
+                <text x="747" y="103">CENTRU</text>
+                <text x="747" y="765">ZONA DE EST</text>
+                <text x="568" y="492">PARC</text>
+              </g>
+              <g class="map-labels" fill="#9e8a7a" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5">
+                <text x="408" y="357" transform="rotate(71 408 357)">STRADA CENTRALĂ</text>
+                <text x="668" y="616" transform="rotate(-16 668 616)">BULEVARDUL PRINCIPAL</text>
+                <text x="86" y="567" transform="rotate(-10 86 567)">STRADA PARCULUI</text>
+              </g>
+            </svg>
+
+            <div class="map-pin" aria-label="Punct orientativ pe harta schematică">
+              <span class="pin-icon" aria-hidden="true">⌖</span>
+              <span class="pin-label">Punct orientativ</span>
+            </div>
+          </div>
+
+          <div class="map-toolbar">
+            <div class="map-title">
+              <span class="map-title-icon" aria-hidden="true">⌖</span>
+              <span><strong>Hartă</strong><small>Vedere schematică</small></span>
+            </div>
+            <button class="map-control layer-control" id="toggle-labels" type="button" aria-label="Ascunde etichetele hărții" aria-pressed="false" title="Etichete hartă">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+            </button>
+          </div>
+
+          <div class="map-caption"><span class="caption-dot"></span> Hartă ilustrativă <span class="caption-divider"></span> Nu sunt disponibile coordonate în Excel</div>
+
+          <div class="map-zoom" aria-label="Controale de zoom">
+            <button id="zoom-in" type="button" aria-label="Mărește harta">+</button>
+            <span></span>
+            <button id="zoom-out" type="button" aria-label="Micșorează harta">−</button>
+          </div>
+          <button class="map-control recenter-control" id="recenter-map" type="button" aria-label="Recentrează harta" title="Recentrează">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+          </button>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="update-text">Zilele rămase sunt calculate automat.</span>
+        <a href="./Cerinte%20si%20Baza%20date/APEX_BD.xlsx" target="_blank" rel="noopener">Link Actual <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+    <script src="apex-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
